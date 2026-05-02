@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiaShara Pro — Business Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --bg2: #0f1629;
+  --bg3: #151d35;
+  --surface: #1a2340;
+  --surface2: #1f2a4a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8edf5;
+  --text2: #8a96b0;
+  --text3: #5a6480;
+  --accent: #4f8ef7;
+  --accent2: #6c6ef7;
+  --green: #22d3a5;
+  --green2: #1aab84;
+  --red: #f75f6c;
+  --amber: #f7a84f;
+  --purple: #a78bfa;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+  --sidebar-w: 260px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;
+  transition:transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-logo{
+  padding:28px 24px 20px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border);
+}
+.logo-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#fff;
+  font-family:var(--font-display);
+  box-shadow:0 4px 16px rgba(79,142,247,0.35);
+}
+.logo-text{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--text)}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:1px}
+
+.nav-section{padding:20px 16px 8px}
+.nav-section-label{
+  font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);padding:0 8px;margin-bottom:6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 12px;border-radius:10px;cursor:pointer;
+  color:var(--text2);font-size:13.5px;font-weight:500;
+  transition:all 0.18s;margin-bottom:2px;position:relative;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:var(--surface);color:var(--text);border-color:var(--border)}
+.nav-item.active{
+  background:linear-gradient(135deg,rgba(79,142,247,0.15),rgba(108,110,247,0.1));
+  color:var(--accent);border-color:rgba(79,142,247,0.25);
+}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--accent);border-radius:0 3px 3px 0;
+}
+.nav-icon{width:18px;height:18px;flex-shrink:0;opacity:0.8}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;
+}
+.sidebar-footer{
+  margin-top:auto;padding:16px;border-top:1px solid var(--border);
+}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  border-radius:10px;cursor:pointer;transition:background 0.18s;
+}
+.user-card:hover{background:var(--surface)}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.user-name{font-size:13px;font-weight:600;color:var(--text)}
+.user-role{font-size:11px;color:var(--text3)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,26,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.page-title{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--text)}
+.topbar-date{
+  font-size:12px;color:var(--text3);
+  background:var(--surface);padding:5px 12px;border-radius:20px;
+  border:1px solid var(--border);
+}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);transition:all 0.18s;position:relative;
+}
+.topbar-btn:hover{border-color:var(--border2);color:var(--text)}
+.notif-dot{
+  position:absolute;top:7px;right:7px;width:7px;height:7px;
+  background:var(--red);border-radius:50%;border:1.5px solid var(--bg);
+}
+.content{padding:32px;flex:1}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.kpi-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px 20px;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+}
+.kpi-card:hover{transform:translateY(-2px);border-color:var(--border2);box-shadow:var(--shadow)}
+.kpi-card::before{
+  content:'';position:absolute;top:0;right:0;width:120px;height:120px;
+  border-radius:50%;opacity:0.06;transform:translate(30%,-30%);
+}
+.kpi-card.blue::before{background:var(--accent)}
+.kpi-card.green::before{background:var(--green)}
+.kpi-card.amber::before{background:var(--amber)}
+.kpi-card.purple::before{background:var(--purple)}
+.kpi-label{font-size:12px;font-weight:500;color:var(--text3);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px}
+.kpi-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;font-size:18px;
+}
+.kpi-card.blue .kpi-icon{background:rgba(79,142,247,0.15);color:var(--accent)}
+.kpi-card.green .kpi-icon{background:rgba(34,211,165,0.15);color:var(--green)}
+.kpi-card.amber .kpi-icon{background:rgba(247,168,79,0.15);color:var(--amber)}
+.kpi-card.purple .kpi-icon{background:rgba(167,139,250,0.15);color:var(--purple)}
+.kpi-value{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-0.02em}
+.kpi-change{font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:var(--green)}
+.kpi-change.down{color:var(--red)}
+.kpi-sub{font-size:11px;color:var(--text3);margin-left:4px}
+
+/* ── GRID LAYOUT ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.card-header{
+  padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.card-title{font-size:15px;font-weight:600;color:var(--text)}
+.card-subtitle{font-size:12px;color:var(--text3);margin-top:2px}
+.card-body{padding:20px 24px}
+.view-all{font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;transition:opacity 0.18s}
+.view-all:hover{opacity:0.7}
+
+/* ── CHART ── */
+.chart-wrap{height:220px;position:relative;margin-top:8px}
+.chart-tabs{display:flex;gap:4px;background:var(--surface);padding:4px;border-radius:8px}
+.chart-tab{
+  padding:5px 14px;border-radius:6px;font-size:12px;font-weight:500;
+  cursor:pointer;color:var(--text2);transition:all 0.18s;border:none;background:none;
+}
+.chart-tab.active{background:var(--surface2);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+canvas{width:100%!important}
+
+/* ── RECENT TX ── */
+.tx-list{display:flex;flex-direction:column;gap:0}
+.tx-item{
+  display:flex;align-items:center;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.15s;margin:0 -24px;padding:14px 24px;
+}
+.tx-item:last-child{border-bottom:none}
+.tx-item:hover{background:var(--surface)}
+.tx-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.tx-info{flex:1;min-width:0}
+.tx-name{font-size:13.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-time{font-size:11px;color:var(--text3);margin-top:2px}
+.tx-amount{font-size:14px;font-weight:600;white-space:nowrap}
+.tx-amount.cr{color:var(--green)}
+.tx-amount.dr{color:var(--red)}
+.tx-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;margin-left:8px}
+
+/* ── STOCK ALERT ── */
+.alert-item{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border-radius:var(--radius-sm);margin-bottom:8px;cursor:pointer;
+  transition:all 0.18s;border:1px solid transparent;
+}
+.alert-item.danger{background:rgba(247,95,108,0.08);border-color:rgba(247,95,108,0.2)}
+.alert-item.warning{background:rgba(247,168,79,0.08);border-color:rgba(247,168,79,0.2)}
+.alert-item:hover{transform:translateX(4px)}
+.alert-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.alert-item.danger .alert-dot{background:var(--red)}
+.alert-item.warning .alert-dot{background:var(--amber)}
+.alert-info{flex:1}
+.alert-name{font-size:13px;font-weight:500;color:var(--text)}
+.alert-desc{font-size:11px;color:var(--text3);margin-top:1px}
+.alert-qty{font-size:12px;font-weight:600}
+.alert-item.danger .alert-qty{color:var(--red)}
+.alert-item.warning .alert-qty{color:var(--amber)}
+
+/* ── QUICK ACTIONS ── */
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 24px}
+.qa-btn{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px 10px;border-radius:var(--radius-sm);cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);
+  transition:all 0.2s;color:var(--text2);text-align:center;
+}
+.qa-btn:hover{border-color:var(--border2);background:var(--surface2);color:var(--text);transform:translateY(-2px);box-shadow:var(--shadow)}
+.qa-icon{font-size:20px}
+.qa-label{font-size:11.5px;font-weight:500;line-height:1.3}
+
+/* ── PROGRESS BARS ── */
+.prog-item{margin-bottom:16px}
+.prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.prog-name{font-size:13px;font-weight:500;color:var(--text)}
+.prog-val{font-size:12px;color:var(--text2)}
+.prog-track{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{
+  font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--text3);padding:10px 16px;border-bottom:1px solid var(--border);text-align:left;
+}
+.data-table td{
+  padding:13px 16px;font-size:13px;color:var(--text);
+  border-bottom:1px solid var(--border);
+}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tbody tr{cursor:pointer;transition:background 0.15s}
+.data-table tbody tr:hover td{background:var(--surface)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;
+}
+.status-pill.paid{background:rgba(34,211,165,0.12);color:var(--green)}
+.status-pill.pending{background:rgba(247,168,79,0.12);color:var(--amber)}
+.status-pill.overdue{background:rgba(247,95,108,0.12);color:var(--red)}
+
+/* ── MODALS ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+  z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:20px;width:520px;max-width:95vw;max-height:90vh;
+  overflow:hidden;transform:scale(0.95) translateY(10px);
+  transition:transform 0.25s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-header{
+  padding:24px 28px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-family:var(--font-display);font-size:18px;font-weight:700}
+.modal-close{
+  width:32px;height:32px;border-radius:8px;background:var(--surface);
+  border:1px solid var(--border);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);transition:all 0.15s;font-size:14px;
+}
+.modal-close:hover{background:var(--surface2);color:var(--text)}
+.modal-body{padding:24px 28px;overflow-y:auto;flex:1}
+.modal-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:18px}
+.form-label{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:7px;display:block;letter-spacing:0.03em}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-body);font-size:14px;
+  padding:11px 14px;border-radius:10px;outline:none;
+  transition:border-color 0.18s,box-shadow 0.18s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,0.15);
+}
+.form-input::placeholder{color:var(--text3)}
+.form-select option{background:var(--bg2)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:10px;font-family:var(--font-body);
+  font-size:13.5px;font-weight:600;cursor:pointer;border:none;
+  transition:all 0.18s;white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;box-shadow:0 4px 14px rgba(79,142,247,0.3);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,142,247,0.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--surface);color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+.btn-danger{background:rgba(247,95,108,0.15);color:var(--red);border:1px solid rgba(247,95,108,0.3)}
+.btn-danger:hover{background:rgba(247,95,108,0.25)}
+.btn-success{background:rgba(34,211,165,0.15);color:var(--green);border:1px solid rgba(34,211,165,0.3)}
+.btn-success:hover{background:rgba(34,211,165,0.25)}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:8px}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── SUMMARY STATS (small) ── */
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.mini-stat{background:var(--surface);border-radius:var(--radius-sm);padding:14px 16px;border:1px solid var(--border)}
+.mini-stat-val{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--text)}
+.mini-stat-label{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* ── TOAST ── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:12px;padding:14px 18px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--text);min-width:280px;
+  animation:slideIn 0.3s cubic-bezier(.4,0,.2,1);
+  box-shadow:var(--shadow-lg);
+}
+.toast.success{border-left:3px solid var(--green)}
+.toast.error{border-left:3px solid var(--red)}
+.toast.info{border-left:3px solid var(--accent)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;transform:translateX(100%)}}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 24px;overflow-x:auto}
+.tab{
+  padding:14px 20px;font-size:13px;font-weight:500;color:var(--text3);
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all 0.18s;white-space:nowrap;
+}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover:not(.active){color:var(--text2)}
+.tab-content{padding:24px;display:none}
+.tab-content.active{display:block}
+
+/* ── SEARCH ── */
+.search-wrap{position:relative}
+.search-input{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-body);font-size:13px;
+  padding:9px 14px 9px 38px;border-radius:10px;outline:none;width:240px;
+  transition:all 0.18s;
+}
+.search-input:focus{border-color:var(--border2);width:300px}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+
+/* ── SPARKLINE ── */
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:12px}
+.spark-bar{flex:1;border-radius:2px;min-height:4px;opacity:0.7;transition:opacity 0.2s}
+.spark-bar:hover{opacity:1}
+
+/* ── RESPONSIVE ── */
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:150;
+  width:40px;height:40px;border-radius:10px;background:var(--surface);
+  border:1px solid var(--border);cursor:pointer;align-items:center;justify-content:center;color:var(--text);font-size:18px}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:90}
+
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{display:block}
+  .main{margin-left:0}
+  .hamburger{display:flex}
+  .topbar{padding:0 16px 0 64px}
+  .content{padding:16px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .qa-grid{grid-template-columns:repeat(2,1fr)}
+  .mini-stats{grid-template-columns:1fr}
+}
+@media(max-width:480px){.kpi-grid{grid-template-columns:1fr}}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.page.active .kpi-card,.page.active .card{animation:fadeInUp 0.4s cubic-bezier(.4,0,.2,1) both}
+.page.active .kpi-card:nth-child(1){animation-delay:0.05s}
+.page.active .kpi-card:nth-child(2){animation-delay:0.1s}
+.page.active .kpi-card:nth-child(3){animation-delay:0.15s}
+.page.active .kpi-card:nth-child(4){animation-delay:0.2s}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:48px 24px;color:var(--text3)}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+.empty-text{font-size:14px;font-weight:500;color:var(--text2);margin-bottom:4px}
+.empty-sub{font-size:12px}
+
+/* ── DEBTOR CARD ── */
+.debtor-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.18s;
+}
+.debtor-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.debtor-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.debtor-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.debtor-name{font-size:14px;font-weight:600;color:var(--text)}
+.debtor-phone{font-size:12px;color:var(--text3)}
+.debtor-amount{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--red);text-align:right}
+.debtor-date{font-size:11px;color:var(--text3);text-align:right;margin-top:2px}
+
+/* report cards */
+.report-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;cursor:pointer;transition:all 0.2s;text-align:center}
+.report-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(79,142,247,0.15)}
+.report-icon{font-size:28px;margin-bottom:10px}
+.report-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.report-desc{font-size:11px;color:var(--text3)}
+
+/* ── THEME TOGGLE ── */
+.theme-toggle{
+  display:flex;gap:6px;background:var(--surface);padding:4px;
+  border-radius:8px;border:1px solid var(--border);
+}
+.theme-btn{
+  padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;
+  cursor:pointer;border:none;background:none;color:var(--text2);transition:all 0.18s;
+}
+.theme-btn.active{background:var(--surface2);color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<button class="hamburger" onclick="toggleSidebar()" id="hamburger">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()" style="display:none;opacity:0;transition:opacity 0.3s"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">B</div>
+    <div>
+      <div class="logo-text">BiaShara Pro</div>
+      <div class="logo-sub">By Nadil</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Home</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Business</div>
+    <div class="nav-item" onclick="showPage('sales',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Sales
+      <span class="nav-badge">12</span>
+    </div>
+    <div class="nav-item" onclick="showPage('expenses',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Expenses
+    </div>
+    <div class="nav-item" onclick="showPage('stock',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      Stock / Inventory
+    </div>
+    <div class="nav-item" onclick="showPage('debtors',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Debtors
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Reports</div>
+    <div class="nav-item" onclick="showPage('reports',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      All Reports
+    </div>
+    <div class="nav-item" onclick="showPage('history',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      History
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Settings</div>
+    <div class="nav-item" onclick="showPage('settings',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      Settings
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">AM</div>
+      <div>
+        <div class="user-name">Ali Mwangi</div>
+        <div class="user-role">General Manager</div>
+      </div>
+      <svg style="margin-left:auto;color:var(--text3);width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="page-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-date" id="currentDate"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Search...">
+      </div>
+      <button class="topbar-btn" onclick="showNotifications()">
+        🔔
+        <div class="notif-dot"></div>
+      </button>
+      <button class="topbar-btn" onclick="showPage('settings',null)">⚙️</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════════════ DASHBOARD ══════════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card blue" onclick="showPage('sales',null)">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-label">Today's sales</div>
+          <div class="kpi-value" id="kpi-sales">TSH 2,540,000</div>
+          <div class="kpi-change up">▲ 12.5% <span class="kpi-sub">last month</span></div>
+          <div class="sparkline" id="spark-sales"></div>
+        </div>
+        <div class="kpi-card red" style="--kpi-c:var(--red)" onclick="showPage('expenses',null)">
+          <div class="kpi-icon" style="background:rgba(247,95,108,0.15);color:var(--red)">📉</div>
+          <div class="kpi-label">Expenses</div>
+          <div class="kpi-value" id="kpi-exp">TSH 1,120,000</div>
+          <div class="kpi-change up">▲ 8.2% <span class="kpi-sub">last month</span></div>
+          <div class="sparkline" id="spark-exp"></div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon">📊</div>
+          <div class="kpi-label">Net Profit</div>
+          <div class="kpi-value" id="kpi-profit">TSH 1,420,000</div>
+          <div class="kpi-change up">▲ 21.3% <span class="kpi-sub">last month</span></div>
+          <div class="sparkline" id="spark-profit"></div>
+        </div>
+        <div class="kpi-card purple" onclick="showPage('stock',null)">
+          <div class="kpi-icon">📦</div>
+          <div class="kpi-label">Store value</div>
+          <div class="kpi-value" id="kpi-stock">TSH 980,000</div>
+          <div class="kpi-change up">▲ 5.4% <span class="kpi-sub">last month</span></div>
+          <div class="sparkline" id="spark-stock"></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Trend of Profits and Expenses</div>
+              <div class="card-subtitle">Last 6 Months</div>
+            </div>
+            <div class="chart-tabs">
+              <button class="chart-tab active" onclick="switchChartPeriod('weekly',this)">Weekly</button>
+              <button class="chart-tab" onclick="switchChartPeriod('monthly',this)">Monthly</button>
+              <button class="chart-tab" onclick="switchChartPeriod('yearly',this)">Yearly</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Stock alerts -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⚠️ Stock Alerts</div>
+              <span class="view-all" onclick="showPage('stock',null)">View All</span>
+            </div>
+            <div class="card-body" style="padding-top:12px">
+              <div class="alert-item danger">
+                <div class="alert-dot"></div>
+                <div class="alert-info">
+                  <div class="alert-name">Changer</div>
+                  <div class="alert-desc">Below standard level</div>
+                </div>
+                <div class="alert-qty">Remaining: 3</div>
+              </div>
+              <div class="alert-item danger">
+                <div class="alert-dot"></div>
+                <div class="alert-info">
+                  <div class="alert-name">Protector</div>
+                  <div class="alert-desc">Almost sold out</div>
+                </div>
+                <div class="alert-qty">0 remaining</div>
+              </div>
+              <div class="alert-item warning">
+                <div class="alert-dot"></div>
+                <div class="alert-info">
+                  <div class="alert-name">Screen Guard</div>
+                  <div class="alert-desc">Almost finished</div>
+                </div>
+                <div class="alert-qty">Remaining: 7</div>
+              </div>
+              <div class="alert-item warning">
+                <div class="alert-dot"></div>
+                <div class="alert-info">
+                  <div class="alert-name">Earphones</div>
+                  <div class="alert-desc">Almost finished</div>
+                </div>
+                <div class="alert-qty">Remaining: 5</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stock Summary -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📦 Store overview</div></div>
+            <div class="card-body">
+              <div class="prog-item">
+                <div class="prog-header"><span class="prog-name">All Products</span><span class="prog-val">120</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div>
+              </div>
+              <div class="prog-item">
+                <div class="prog-header"><span class="prog-name">Low Stock</span><span class="prog-val" style="color:var(--amber)">7</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:6%;background:var(--amber)"></div></div>
+              </div>
+              <div class="prog-item">
+                <div class="prog-header"><span class="prog-name">Almost Sold Out</span><span class="prog-val" style="color:var(--red)">3</span></div>
+                <div class="prog-track"><div class="prog-fill" style="width:2.5%;background:var(--red)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Recent TX -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Transactions</div>
+              <div class="card-subtitle">Today, May 2025</div>
+            </div>
+            <span class="view-all" onclick="showPage('history',null)">View All</span>
+          </div>
+          <div class="tx-list" id="txList"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">⚡ Quick Actions</div></div>
+          <div class="qa-grid">
+            <div class="qa-btn" onclick="openModal('saleModal')">
+              <div class="qa-icon">💰</div>
+              <div class="qa-label">Add Sale</div>
+            </div>
+            <div class="qa-btn" onclick="openModal('expenseModal')">
+              <div class="qa-icon">📝</div>
+              <div class="qa-label">Add Expense</div>
+            </div>
+            <div class="qa-btn" onclick="openModal('stockModal')">
+              <div class="qa-icon">📦</div>
+              <div class="qa-label">Add Product</div>
+            </div>
+            <div class="qa-btn" onclick="openModal('debtorModal')">
+              <div class="qa-icon">👤</div>
+              <div class="qa-label">Add Debtor</div>
+            </div>
+            <div class="qa-btn" onclick="showPage('reports',null)">
+              <div class="qa-icon">📊</div>
+              <div class="qa-label">View Reports</div>
+            </div>
+            <div class="qa-btn" onclick="showPage('debtors',null)">
+              <div class="qa-icon">💳</div>
+              <div class="qa-label">View Debtors</div>
+            </div>
+          </div>
+
+          <!-- Top Products -->
+          <div style="padding:0 24px 20px">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px">🏆 Top Selling Products</div>
+            <div id="topProducts"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ SALES PAGE ══════════════════ -->
+    <div class="page" id="page-sales">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:4px">Total Sales</div>
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--green)">TSH 2,540,000</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('saleModal')">+ New Sale</button>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--green)">TSH 2,540,000</div><div class="mini-stat-label">Sales Today</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">47</div><div class="mini-stat-label">Number of Sales</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">TSH 54,042</div><div class="mini-stat-label">Average Transaction</div></div>
+      </div>
+      <div class="card">
+        <div class="tab-bar">
+          <div class="tab active" onclick="switchTab(this,'sales-today')">Today</div>
+          <div class="tab" onclick="switchTab(this,'sales-week')">This Week</div>
+          <div class="tab" onclick="switchTab(this,'sales-month')">This Month</div>
+          <div class="tab" onclick="switchTab(this,'sales-return')">Returned Products</div>
+        </div>
+        <div class="tab-content active" id="sales-today">
+          <div style="display:flex;gap:10px;margin-bottom:16px">
+            <div class="search-wrap" style="flex:1"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Search transactions..." style="width:100%" oninput="filterTable(this,'salesTable')"></div>
+          </div>
+          <table class="data-table" id="salesTable">
+            <thead><tr><th>#</th><th>Product</th><th>Customer</th><th>Quantity</th><th>Price</th><th>Profit</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="salesBody"></tbody>
+          </table>
+        </div>
+        <div class="tab-content" id="sales-week"><div class="empty-state"><div class="empty-icon">📅</div><div class="empty-text">Sales for this week</div><div class="empty-sub">Statistics will be shown here</div></div></div>
+        <div class="tab-content" id="sales-month"><div class="empty-state"><div class="empty-icon">📆</div><div class="empty-text">Sales for this month</div><div class="empty-sub">Statistics will be shown here</div></div></div>
+        <div class="tab-content" id="sales-return"><div class="empty-state"><div class="empty-icon">🔄</div><div class="empty-text">No products returned today</div><div class="empty-sub">Returned products will appear here</div></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ EXPENSES PAGE ══════════════════ -->
+    <div class="page" id="page-expenses">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:4px">Total expenses</div>
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--red)">TSH 1,120,000</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('expenseModal')">+ New Expense</button>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--red)">TSH 1,120,000</div><div class="mini-stat-label">Expenses Today</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">18</div><div class="mini-stat-label">Number of Expenses</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">Equipments</div><div class="mini-stat-label">Most Common Type</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Expense List</div></div>
+        <div style="padding:20px 24px">
+          <table class="data-table" id="expTable">
+            <thead><tr><th>#</th><th>Description</th><th>Type</th><th>Amount</th><th>Entered By</th><th>Date</th></tr></thead>
+            <tbody id="expBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ STOCK PAGE ══════════════════ -->
+    <div class="page" id="page-stock">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:4px">Stock Value</div>
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--purple)">TSH 980,000</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('stockUpdateModal')">🔄 Update Stock</button>
+          <button class="btn btn-primary" onclick="openModal('stockModal')">+ New Product</button>
+        </div>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-stat-val">120</div><div class="mini-stat-label">Total Products</div></div>
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--amber)">7</div><div class="mini-stat-label">Low Stock</div></div>
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--red)">3</div><div class="mini-stat-label">Out of Stock</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Product List</div>
+          <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" class="search-input" placeholder="Search products..." oninput="filterTable(this,'stockTable')"></div>
+        </div>
+        <div style="padding:0 24px 24px">
+          <table class="data-table" id="stockTable">
+            <thead><tr><th>#</th><th>Product</th><th>Type</th><th>Cost Price</th><th>Selling Price</th><th>Quantity</th><th>Value</th><th>Status</th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ DEBTORS PAGE ══════════════════ -->
+    <div class="page" id="page-debtors">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <div>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:4px">Total Debt</div>
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--red)">TSH 485,000</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('debtorModal')">+ New Debtor</button>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--red)">TSH 485,000</div><div class="mini-stat-label">Total Debt</div></div>
+        <div class="mini-stat"><div class="mini-stat-val">8</div><div class="mini-stat-label">Number of Debtors</div></div>
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--amber)">3</div><div class="mini-stat-label">Overdue Payments</div></div>
+      </div>
+      <div id="debtorList"></div>
+    </div>
+
+    <!-- ══════════════════ REPORTS PAGE ══════════════════ -->
+    <div class="page" id="page-reports">
+      <div style="margin-bottom:24px">
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:6px">Business Reports</div>
+        <div style="font-size:13px;color:var(--text3)">Select the report you want to view</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px" class="report-grid">
+        <div class="report-card" onclick="showReportDetail('pl')">
+          <div class="report-icon">📊</div>
+          <div class="report-name">Profit & Loss</div>
+          <div class="report-desc">Summary of income and expenses</div>
+        </div>
+        <div class="report-card" onclick="showReportDetail('stock')">
+          <div class="report-icon">📦</div>
+          <div class="report-name">Stock Value</div>
+          <div class="report-desc">Complete list of products</div>
+        </div>
+        <div class="report-card" onclick="showReportDetail('purchases')">
+          <div class="report-icon">🛒</div>
+          <div class="report-name">Purchases & Sales</div>
+          <div class="report-desc">Report of purchases and sales</div>
+        </div>
+        <div class="report-card" onclick="showReportDetail('debtors')">
+          <div class="report-icon">👥</div>
+          <div class="report-name">Debtors</div>
+          <div class="report-desc">List of all debts</div>
+        </div>
+      </div>
+
+      <div class="card" id="reportDetail" style="display:none">
+        <div class="card-header">
+          <div class="card-title" id="reportDetailTitle">Report</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm">📥 Pakua PDF</button>
+            <button class="btn btn-ghost btn-sm">📤 Shiriki</button>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('reportDetail').style.display='none'">✕</button>
+          </div>
+        </div>
+        <div class="card-body" id="reportDetailBody"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ HISTORY PAGE ══════════════════ -->
+    <div class="page" id="page-history">
+      <div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:4px">          Activity History</div>
+          <div style="font-size:13px;color:var(--text3)">          All records of your business</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tab-bar">
+          <div class="tab active" onclick="switchTab(this,'hist-all')">All</div>
+          <div class="tab" onclick="switchTab(this,'hist-sales')">Sales</div>
+          <div class="tab" onclick="switchTab(this,'hist-exp')">Expenses</div>
+          <div class="tab" onclick="switchTab(this,'hist-stock')">Stock</div>
+        </div>
+        <div class="tab-content active" id="hist-all" style="padding:20px 24px">
+          <div id="historyList"></div>
+        </div>
+        <div class="tab-content" id="hist-sales"><div class="empty-state"><div class="empty-icon">💰</div><div class="empty-text">Sales History</div></div></div>
+        <div class="tab-content" id="hist-exp"><div class="empty-state"><div class="empty-icon">📝</div><div class="empty-text">Expense History</div></div></div>
+        <div class="tab-content" id="hist-stock"><div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">Stock History</div></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ SETTINGS PAGE ══════════════════ -->
+    <div class="page" id="page-settings">
+      <div style="margin-bottom:24px">
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:6px">Settings</div>
+        <div style="font-size:13px;color:var(--text3)">Manage your business system</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🏢 Business Information</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" value="BiaShara Pro Ltd" placeholder="Business name"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" value="+255 754 123 456" placeholder="Phone number"></div>
+            <div class="form-group"><label class="form-label">Address</label><input class="form-input" value="Dar es Salaam, Tanzania" placeholder="Address"></div>
+            <div class="form-group"><label class="form-label">Currency</label>
+              <select class="form-select">
+                <option selected>TSH — Tanzanian Shilling</option>
+                <option>USD — US Dollar</option>
+                <option>KES — Kenyan Shilling</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">Save Changes</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">👤 User Account</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" value="Ali Mwangi" placeholder="Your name"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="ali@biashara.co.tz" placeholder="Your email"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="Enter new password"></div>
+            <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" placeholder="Confirm password"></div>
+            <button class="btn btn-primary" onclick="showToast('Account updated!','success')">Update Account</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">🔔 Notifications & Alerts</div></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:13px;font-weight:500">Low Stock Alerts</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Notify when stock reaches minimum level</div></div>
+                <input type="checkbox" checked style="width:18px;height:18px;cursor:pointer">
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:13px;font-weight:500">Daily Report</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Send report every evening at 8 PM</div></div>
+                <input type="checkbox" style="width:18px;height:18px;cursor:pointer">
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:13px;font-weight:500">Debt Alerts</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Reminder to collect debts</div></div>
+                <input type="checkbox" checked style="width:18px;height:18px;cursor:pointer">
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><div style="font-size:13px;font-weight:500">Alert Sound</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Play sound when alert is triggered</div></div>
+                <input type="checkbox" checked style="width:18px;height:18px;cursor:pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">🔒 Security</div></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px">🔑 Change Password</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px">📱 System PIN</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px">📋 Login History</button>
+              <button class="btn btn-ghost" style="justify-content:flex-start;gap:10px">💾 Backup Data</button>
+              <button class="btn btn-danger" style="justify-content:flex-start;gap:10px" onclick="showToast('Please confirm first','error')">🚪 Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+
+<!-- Sale Modal -->
+<div class="modal-overlay" id="saleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">💰 Add New Sale</div>
+      <div class="modal-close" onclick="closeModal('saleModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Product</label>
+          <select class="form-select" id="saleProduct" onchange="fillSalePrice()">
+            <option value="">-- Select Product --</option>
+            <option value="Accessories|80000">Accessories — TSH 80,000</option>
+            <option value="Changer|45000">Changer — TSH 45,000</option>
+            <option value="Screen Guard|15000">Screen Guard — TSH 15,000</option>
+            <option value="Earphones|35000">Earphones — TSH 35,000</option>
+            <option value="Power Bank|120000">Power Bank — TSH 120,000</option>
+            <option value="Phone Case|25000">Phone Case — TSH 25,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" id="saleQty" value="1" min="1" onchange="calcSaleTotal()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Bei ya Kuuza (TSH)</label>
+          <input class="form-input" type="number" id="salePrice" placeholder="0" oninput="calcSaleTotal()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total</label>
+          <input class="form-input" id="saleTotal" readonly placeholder="0" style="background:var(--bg3)">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Customer Name (Optional)</label>
+        <input class="form-input" id="saleCustomer" placeholder="Buyer name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Method</label>
+        <select class="form-select" id="salePayment">
+          <option>Cash</option>
+          <option>M-Pesa</option>
+          <option>Tigo Pesa</option>
+          <option>Airtel Money</option>
+          <option>Bank</option>
+          <option>Credit (Loan)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="saleNote" placeholder="Additional details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('saleModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSale()">💾 Save Sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- Expense Modal -->
+<div class="modal-overlay" id="expenseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📝 Add New Expense</div>
+      <div class="modal-close" onclick="closeModal('expenseModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Expense Description</label>
+        <input class="form-input" id="expDesc" placeholder="Example: Transport, Meals, Equipment...">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Amount (TSH)</label>
+          <input class="form-input" type="number" id="expAmount" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expense Type</label>
+          <select class="form-select" id="expCategory">
+            <option>Business Equipment</option>
+            <option>Transportation</option>
+            <option>Electricity / Water</option>
+            <option>Rent / Lease</option>
+            <option>Salary</option>
+            <option>Food</option>
+            <option>Maintenance</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" type="date" id="expDate">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Additional Details</label>
+        <textarea class="form-textarea" id="expNote" placeholder="Additional details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('expenseModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitExpense()">💾 Save Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Modal -->
+<div class="modal-overlay" id="stockModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📦 Add New Product</div>
+      <div class="modal-close" onclick="closeModal('stockModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Product Name</label>
+        <input class="form-input" id="stockName" placeholder="Example: Samsung Charger USB-C">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Product Type</label>
+          <select class="form-select" id="stockCat">
+            <option>Phone Accessories</option>
+            <option>Accessories</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Food</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Initial Quantity</label>
+          <input class="form-input" type="number" id="stockQty" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Cost Price (TSH)</label>
+          <input class="form-input" type="number" id="stockBuy" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bei ya Kuuza (TSH)</label>
+          <input class="form-input" type="number" id="stockSell" placeholder="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Minimum Level (Alert)</label>
+        <input class="form-input" type="number" id="stockMin" placeholder="5" value="5">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('stockModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitStock()">💾 Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Debtor Modal -->
+<div class="modal-overlay" id="debtorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">👤 Add New Debtor</div>
+      <div class="modal-close" onclick="closeModal('debtorModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="debtorName" placeholder="Debtor name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" id="debtorPhone" placeholder="+255 ...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Debt Amount (TSH)</label>
+          <input class="form-input" type="number" id="debtorAmount" placeholder="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Due Date</label>
+        <input class="form-input" type="date" id="debtorDue">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Products / Details</label>
+        <textarea class="form-textarea" id="debtorNote" placeholder="Products purchased or debt details..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('debtorModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitDebtor()">💾 Save Debtor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Update Modal -->
+<div class="modal-overlay" id="stockUpdateModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔄 Update Stock</div>
+      <div class="modal-close" onclick="closeModal('stockUpdateModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Select Product</label>
+        <select class="form-select" id="updateProduct">
+          <option>Changer</option><option>Screen Guard</option><option>Earphones</option>
+          <option>Power Bank</option><option>Phone Case</option><option>Accessories</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Update Type</label>
+          <select class="form-select" id="updateType">
+            <option>Add Stock</option>
+            <option>Reduce Stock</option>
+            <option>Correct Quantity</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" id="updateQty" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reason</label>
+        <textarea class="form-textarea" id="updateReason" placeholder="Reason for updating stock..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('stockUpdateModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitStockUpdate()">💾 Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ══════════════════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════════════════
+const STATE = {
+  sales: [
+    {id:1,product:'Accessories',customer:'Juma Hassan',qty:2,price:80000,total:160000,profit:40000,time:'10:30 AM',status:'paid',payment:'Cash'},
+    {id:2,product:'Power Bank',customer:'Maria Ndege',qty:1,price:120000,total:120000,profit:30000,time:'09:15 AM',status:'paid',payment:'M-Pesa'},
+    {id:3,product:'Screen Guard',customer:'Ahmed Ali',qty:3,price:15000,total:45000,profit:15000,time:'08:45 AM',status:'paid',payment:'Cash'},
+    {id:4,product:'Earphones',customer:'Grace Tembo',qty:1,price:35000,total:35000,profit:10000,time:'08:00 AM',status:'pending',payment:'Credit'},
+    {id:5,product:'Changer',customer:'Peter Mwita',qty:2,price:45000,total:90000,profit:20000,time:'07:30 AM',status:'paid',payment:'Tigo Pesa'},
+    {id:6,product:'Phone Case',customer:'Rehema Juma',qty:4,price:25000,total:100000,profit:28000,time:'07:00 AM',status:'paid',payment:'Cash'},
+  ],
+  expenses: [
+    {id:1,desc:'Field Transportation',cat:'Transportation',amount:25000,by:'Ali Mwangi',date:'2025-05-26'},
+    {id:2,desc:'Shop Electricity',cat:'Electricity / Water',amount:85000,by:'Ali Mwangi',date:'2025-05-26'},
+    {id:3,desc:'Packing Materials',cat:'Business Equipment',amount:45000,by:'Ali Mwangi',date:'2025-05-25'},
+    {id:4,desc:'Employee Meals',cat:'Food',amount:30000,by:'Ali Mwangi',date:'2025-05-25'},
+  ],
+  stock: [
+    {id:1,name:'Accessories',cat:'Phone Accessories',buy:40000,sell:80000,qty:45,min:10},
+    {id:2,name:'Changer',cat:'Phone Accessories',buy:20000,sell:45000,qty:3,min:5},
+    {id:3,name:'Screen Guard',cat:'Accessories',buy:5000,sell:15000,qty:7,min:10},
+    {id:4,name:'Earphones',cat:'Accessories',buy:15000,sell:35000,qty:5,min:8},
+    {id:5,name:'Power Bank',cat:'Electronics',buy:60000,sell:120000,qty:22,min:5},
+    {id:6,name:'Phone Case',cat:'Accessories',buy:8000,sell:25000,qty:38,min:10},
+    {id:7,name:'Protector',cat:'Accessories',buy:3000,sell:10000,qty:0,min:5},
+    {id:8,name:'USB Cable',cat:'Accessories',buy:8000,sell:20000,qty:18,min:8},
+  ],
+  debtors: [
+    {id:1,name:'Juma Hassan',phone:'+255 754 111 222',amount:85000,due:'2025-06-01',note:'Power Bank + Accessories',initials:'JH'},
+    {id:2,name:'Maria Ndege',phone:'+255 712 333 444',amount:120000,due:'2025-05-30',note:'Mixed products',initials:'MN'},
+    {id:3,name:'Peter Mwita',phone:'+255 765 555 666',amount:45000,due:'2025-05-28',note:'Screen Guards x3',initials:'PM'},
+    {id:4,name:'Grace Tembo',phone:'+255 786 777 888',amount:35000,due:'2025-06-05',note:'Earphones',initials:'GT'},
+    {id:5,name:'Omar Salim',phone:'+255 699 999 000',amount:200000,due:'2025-05-25',note:'Mixed products',initials:'OS'},
+  ]
+};
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+const pageTitles = {
+  dashboard:'Dashboard',sales:'Sales',expenses:'Expenses',
+  stock:'Stock / Products',debtors:'Debtors',reports:'Reports',
+  history:'History',settings:'Settings'
+};
+
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active');
+    });
+  }
+  document.getElementById('pageTitle').textContent = pageTitles[id] || '';
+  if(window.innerWidth <= 768) closeSidebar();
+  renderPage(id);
+}
+
+function renderPage(id) {
+  if(id==='sales') renderSalesTable();
+  if(id==='expenses') renderExpTable();
+  if(id==='stock') renderStockTable();
+  if(id==='debtors') renderDebtors();
+  if(id==='history') renderHistory();
+}
+
+// ══════════════════════════════════════════════
+// SIDEBAR MOBILE
+// ══════════════════════════════════════════════
+function toggleSidebar() {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('sidebarOverlay');
+  const open = s.classList.toggle('open');
+  o.style.display = open ? 'block' : 'none';
+  setTimeout(() => o.style.opacity = open ? '1' : '0', 10);
+}
+function closeSidebar() {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('sidebarOverlay');
+  s.classList.remove('open');
+  o.style.opacity = '0';
+  setTimeout(() => o.style.display = 'none', 300);
+}
+
+// ══════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════
+function switchTab(el, targetId) {
+  const bar = el.closest('.tab-bar');
+  const card = bar.closest('.card');
+  bar.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(targetId).classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  // set today date
+  const dateInputs = document.querySelectorAll('#'+id+' input[type="date"]');
+  dateInputs.forEach(i => { if(!i.value) i.value = new Date().toISOString().split('T')[0]; });
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════
+// FORMS
+// ══════════════════════════════════════════════
+function fillSalePrice() {
+  const v = document.getElementById('saleProduct').value;
+  if(v) { const price = v.split('|')[1]; document.getElementById('salePrice').value = price; calcSaleTotal(); }
+}
+function calcSaleTotal() {
+  const qty = +document.getElementById('saleQty').value || 0;
+  const price = +document.getElementById('salePrice').value || 0;
+  document.getElementById('saleTotal').value = 'TSH ' + (qty*price).toLocaleString();
+}
+function submitSale() {
+  const prod = document.getElementById('saleProduct').value;
+  if(!prod) { showToast('Please select a product!','error'); return; }
+  const name = prod.split('|')[0];
+  const qty = +document.getElementById('saleQty').value || 1;
+  const price = +document.getElementById('salePrice').value || 0;
+  const customer = document.getElementById('saleCustomer').value || 'Mteja';
+  const now = new Date();
+  const time = now.toLocaleTimeString('sw',{hour:'2-digit',minute:'2-digit'});
+  STATE.sales.unshift({
+    id: STATE.sales.length+1, product:name, customer, qty, price,
+    total:qty*price, profit:Math.round(qty*price*0.3), time, status:'paid', payment:'Cash'
+  });
+  closeModal('saleModal');
+  showToast('Sale saved! TSH '+( qty*price).toLocaleString(),'success');
+  renderDashboard();
+}
+function submitExpense() {
+  const desc = document.getElementById('expDesc').value;
+  const amount = +document.getElementById('expAmount').value;
+  if(!desc||!amount) { showToast('Fill all fields!','error'); return; }
+  STATE.expenses.unshift({
+    id:STATE.expenses.length+1, desc, cat:document.getElementById('expCategory').value,
+    amount, by:'Ali Mwangi', date: new Date().toISOString().split('T')[0]
+  });
+  closeModal('expenseModal');
+  showToast('Expense saved!','success');
+  renderDashboard();
+}
+function submitStock() {
+  const name = document.getElementById('stockName').value;
+  if(!name) { showToast('Enter product name!','error'); return; }
+  STATE.stock.push({
+    id:STATE.stock.length+1, name, cat:document.getElementById('stockCat').value,
+    buy:+document.getElementById('stockBuy').value||0,
+    sell:+document.getElementById('stockSell').value||0,
+    qty:+document.getElementById('stockQty').value||0,
+    min:+document.getElementById('stockMin').value||5
+  });
+  closeModal('stockModal');
+  showToast('New product saved!','success');
+  renderStockTable();
+}
+function submitDebtor() {
+  const name = document.getElementById('debtorName').value;
+  const amount = +document.getElementById('debtorAmount').value;
+  if(!name||!amount) { showToast('Fill all fields!','error'); return; }
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  STATE.debtors.unshift({
+    id:STATE.debtors.length+1, name, phone:document.getElementById('debtorPhone').value,
+    amount, due:document.getElementById('debtorDue').value,
+    note:document.getElementById('debtorNote').value, initials
+  });
+  closeModal('debtorModal');
+  showToast('Debtor saved!','success');
+  renderDebtors();
+}
+function submitStockUpdate() {
+  const prod = document.getElementById('updateProduct').value;
+  const qty = +document.getElementById('updateQty').value;
+  if(!qty) { showToast('Enter quantity!','error'); return; }
+  closeModal('stockUpdateModal');
+  showToast(prod + ' updated. Quantity: +' + qty,'success');
+  renderStockTable();
+}
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function showToast(msg, type='info') {
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(() => { t.style.animation='fadeOut 0.3s forwards'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+function showNotifications() {
+  showToast('Changer: Only 3 remaining! Buy more.','error');
+}
+
+// ══════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════════
+function fmt(n) { return 'TSH ' + Math.round(n).toLocaleString(); }
+
+function renderSalesTable() {
+  const tbody = document.getElementById('salesBody');
+  tbody.innerHTML = STATE.sales.map((s,i) => `
+    <tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td><b>${s.product}</b></td>
+      <td>${s.customer}</td>
+      <td>${s.qty}</td>
+      <td>${fmt(s.price)}</td>
+      <td style="color:var(--green)">${fmt(s.profit)}</td>
+      <td style="color:var(--text3)">${s.time}</td>
+      <td><span class="status-pill ${s.status==='paid'?'paid':'pending'}">${s.status==='paid'?'✓ Paid':'⏳ Pending'}</span></td>
+    </tr>`).join('');
+}
+
+function renderExpTable() {
+  const tbody = document.getElementById('expBody');
+  tbody.innerHTML = STATE.expenses.map((e,i) => `
+    <tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td><b>${e.desc}</b></td>
+      <td><span class="status-pill pending">${e.cat}</span></td>
+      <td style="color:var(--red);font-weight:600">${fmt(e.amount)}</td>
+      <td>${e.by}</td>
+      <td style="color:var(--text3)">${e.date}</td>
+    </tr>`).join('');
+}
+
+function renderStockTable() {
+  const tbody = document.getElementById('stockBody');
+  tbody.innerHTML = STATE.stock.map((s,i) => {
+    const status = s.qty===0?'overdue':s.qty<=s.min?'pending':'paid';
+    const statusTxt = s.qty===0?'❌ Out of Stock':s.qty<=s.min?'⚠️ Low':'✓ Good';
+    return `
+    <tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td><b>${s.name}</b></td>
+      <td style="color:var(--text3)">${s.cat}</td>
+      <td>${fmt(s.buy)}</td>
+      <td>${fmt(s.sell)}</td>
+      <td style="font-weight:600;color:${s.qty===0?'var(--red)':s.qty<=s.min?'var(--amber)':'var(--text)'}">${s.qty}</td>
+      <td>${fmt(s.buy*s.qty)}</td>
+      <td><span class="status-pill ${status}">${statusTxt}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDebtors() {
+  document.getElementById('debtorList').innerHTML = STATE.debtors.map(d => {
+    const isOverdue = new Date(d.due) < new Date();
+    return `
+    <div class="debtor-card" onclick="showToast('${d.name}: ${fmt(d.amount)} — ${d.phone}','info')">
+      <div class="debtor-header">
+        <div class="debtor-avatar">${d.initials}</div>
+        <div style="flex:1">
+          <div class="debtor-name">${d.name}</div>
+          <div class="debtor-phone">${d.phone}</div>
+        </div>
+        <div>
+          <div class="debtor-amount">${fmt(d.amount)}</div>
+          <div class="debtor-date" style="${isOverdue?'color:var(--red)':''}">Due: ${d.due}${isOverdue?' ⚠️':''}</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-top:4px">${d.note}</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-success btn-sm" onclick="event.stopPropagation();showToast('Payment from ${d.name} received!','success')">✓ Pay</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">📞 Call</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✉️ WhatsApp</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHistory() {
+  const allItems = [
+    ...STATE.sales.map(s => ({type:'sale',icon:'💰',title:`Sale: ${s.product}`,sub:s.customer,amount:'+'+fmt(s.total),color:'var(--green)',time:s.time})),
+    ...STATE.expenses.map(e => ({type:'exp',icon:'📝',title:`Expense: ${e.desc}`,sub:e.cat,amount:'-'+fmt(e.amount),color:'var(--red)',time:e.date})),
+  ];
+  document.getElementById('historyList').innerHTML = allItems.map(h => `
+    <div class="tx-item">
+      <div class="tx-icon" style="background:var(--surface2)">${h.icon}</div>
+      <div class="tx-info"><div class="tx-name">${h.title}</div><div class="tx-time">${h.sub} · ${h.time}</div></div>
+      <div class="tx-amount" style="color:${h.color}">${h.amount}</div>
+    </div>`).join('');
+}
+
+function renderDashboard() {
+  // Update KPIs
+  const totalSales = STATE.sales.reduce((a,b)=>a+b.total,0);
+  const totalExp = STATE.expenses.reduce((a,b)=>a+b.amount,0);
+  document.getElementById('kpi-sales').textContent = fmt(totalSales);
+  document.getElementById('kpi-exp').textContent = fmt(totalExp);
+  document.getElementById('kpi-profit').textContent = fmt(totalSales - totalExp);
+  // Recent TX
+  const txList = document.getElementById('txList');
+  const icons = {sale:'💰',expense:'📝',stock:'📦'};
+  const items = [
+    ...STATE.sales.slice(0,4).map(s=>({icon:'💰',name:`${s.product}`,sub:`${s.customer} · ${s.time}`,amount:'+'+fmt(s.total),cls:'cr'})),
+    ...STATE.expenses.slice(0,2).map(e=>({icon:'📝',name:e.desc,sub:`${e.cat} · ${e.date}`,amount:'-'+fmt(e.amount),cls:'dr'})),
+  ].slice(0,6);
+  txList.innerHTML = items.map(i=>`
+    <div class="tx-item">
+      <div class="tx-icon" style="background:var(--surface2)">${i.icon}</div>
+      <div class="tx-info"><div class="tx-name">${i.name}</div><div class="tx-time">${i.sub}</div></div>
+      <div class="tx-amount ${i.cls}">${i.amount}</div>
+    </div>`).join('');
+  // Top Products
+  const prods = {};
+  STATE.sales.forEach(s=>{ prods[s.product]=(prods[s.product]||0)+s.total; });
+  const top = Object.entries(prods).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const maxVal = top[0]?.[1]||1;
+  document.getElementById('topProducts').innerHTML = top.map(([name,val],i)=>`
+    <div class="prog-item">
+      <div class="prog-header"><span class="prog-name">${name}</span><span class="prog-val">${fmt(val)}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${(val/maxVal*100).toFixed(0)}%;background:${['var(--accent)','var(--green)','var(--purple)','var(--amber)'][i]}"></div></div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// CHART
+// ══════════════════════════════════════════════
+let mainChart;
+const chartData = {
+  weekly: {
+    labels:['Ju','Al','Ju','Ch','Ij','Sa','Ap'],
+    sales:[850000,1200000,950000,1400000,1100000,1800000,2540000],
+    expenses:[400000,650000,420000,700000,550000,900000,1120000]
+  },
+  monthly: {
+    labels:['Nov','Des','Jan','Feb','Mac','Apr','Mei'],
+    sales:[6800000,7200000,5900000,8100000,7500000,9200000,12400000],
+    expenses:[3200000,3800000,2900000,4100000,3600000,4800000,5200000]
+  },
+  yearly: {
+    labels:['2019','2020','2021','2022','2023','2024','2025'],
+    sales:[45000000,38000000,52000000,61000000,74000000,88000000,102000000],
+    expenses:[22000000,19000000,26000000,30000000,36000000,42000000,48000000]
+  }
+};
+
+function initChart() {
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  const d = chartData.weekly;
+  mainChart = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:d.labels,
+      datasets:[
+        {
+          label:'Sales',data:d.sales,
+          borderColor:'#4f8ef7',backgroundColor:'rgba(79,142,247,0.08)',
+          tension:0.4,pointRadius:4,pointBackgroundColor:'#4f8ef7',
+          pointBorderColor:'var(--bg2)',pointBorderWidth:2,fill:true,borderWidth:2
+        },
+        {
+          label:'Expenses',data:d.expenses,
+          borderColor:'#f75f6c',backgroundColor:'rgba(247,95,108,0.06)',
+          tension:0.4,pointRadius:4,pointBackgroundColor:'#f75f6c',
+          pointBorderColor:'var(--bg2)',pointBorderWidth:2,fill:true,borderWidth:2
+        }
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{
+        legend:{
+          labels:{color:'#8a96b0',font:{size:12,family:'Plus Jakarta Sans'},usePointStyle:true,pointStyleWidth:8}
+        },
+        tooltip:{
+          backgroundColor:'#1a2340',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,
+          titleColor:'#e8edf5',bodyColor:'#8a96b0',
+          callbacks:{label:ctx=>`  ${ctx.dataset.label}: TSH ${ctx.raw.toLocaleString()}`}
+        }
+      },
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#5a6480',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#5a6480',font:{size:11},callback:v=>'TSH '+(v/1000)+'K'}}
+      }
+    }
+  });
+}
+
+function switchChartPeriod(period, el) {
+  document.querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const d = chartData[period];
+  mainChart.data.labels = d.labels;
+  mainChart.data.datasets[0].data = d.sales;
+  mainChart.data.datasets[1].data = d.expenses;
+  mainChart.update('active');
+}
+
+// ══════════════════════════════════════════════
+// SPARKLINES
+// ══════════════════════════════════════════════
+function createSparkline(id, data, color) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const max = Math.max(...data);
+  el.innerHTML = data.map(v=>`<div class="spark-bar" style="height:${Math.max(20,(v/max*100)).toFixed(0)}%;background:${color}"></div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// FILTER TABLE
+// ══════════════════════════════════════════════
+function filterTable(input, tableId) {
+  const q = input.value.toLowerCase();
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════════
+// REPORTS
+// ══════════════════════════════════════════════
+function showReportDetail(type) {
+  const detail = document.getElementById('reportDetail');
+  const title = document.getElementById('reportDetailTitle');
+  const body = document.getElementById('reportDetailBody');
+  detail.style.display = '';
+  const totalSales = STATE.sales.reduce((a,b)=>a+b.total,0);
+  const totalExp = STATE.expenses.reduce((a,b)=>a+b.amount,0);
+  const totalProfit = totalSales - totalExp;
+  if(type==='pl') {
+    title.textContent = '📊 Profit & Loss Report';
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--green)">${fmt(totalSales)}</div><div class="mini-stat-label">Total Sales</div></div>
+        <div class="mini-stat"><div class="mini-stat-val" style="color:var(--red)">${fmt(totalExp)}</div><div class="mini-stat-label">Total Expenses</div></div>
+        <div class="mini-stat"><div class="mini-stat-val" style="color:${totalProfit>0?'var(--green)':'var(--red)'}">${fmt(totalProfit)}</div><div class="mini-stat-label">Net Profit</div></div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Product</th><th>Sales</th><th>Cost</th><th>Profit</th><th>Margin</th></tr></thead>
+        <tbody>${STATE.sales.map(s=>`<tr><td>${s.product}</td><td>${fmt(s.total)}</td><td>${fmt(s.total-s.profit)}</td><td style="color:var(--green)">${fmt(s.profit)}</td><td style="color:var(--green)">${((s.profit/s.total)*100).toFixed(0)}%</td></tr>`).join('')}</tbody>
+      </table>`;
+  } else if(type==='stock') {
+    title.textContent = '📦 Stock Value Report';
+    const totalVal = STATE.stock.reduce((a,b)=>a+b.buy*b.qty,0);
+    body.innerHTML = `
+      <div style="margin-bottom:16px"><div class="mini-stat" style="display:inline-block;min-width:200px"><div class="mini-stat-val" style="color:var(--purple)">${fmt(totalVal)}</div><div class="mini-stat-label">Total Value</div></div></div>
+      <table class="data-table">
+        <thead><tr><th>Product</th><th>Quantity</th><th>Cost Price</th><th>Value</th><th>Status</th></tr></thead>
+        <tbody>${STATE.stock.map(s=>`<tr><td><b>${s.name}</b></td><td>${s.qty}</td><td>${fmt(s.buy)}</td><td>${fmt(s.buy*s.qty)}</td><td><span class="status-pill ${s.qty===0?'overdue':s.qty<=s.min?'pending':'paid'}">${s.qty===0?'Out of Stock':s.qty<=s.min?'Low':'Good'}</span></td></tr>`).join('')}</tbody>
+      </table>`;
+  } else if(type==='purchases') {
+    title.textContent = '🛒 Purchases & Sales Report';
+    body.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>Product</th><th>Customer</th><th>Quantity</th><th>Total</th><th>Time</th></tr></thead>
+        <tbody>${STATE.sales.map(s=>`<tr><td><b>${s.product}</b></td><td>${s.customer}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td style="color:var(--text3)">${s.time}</td></tr>`).join('')}</tbody>
+      </table>`;
+  } else if(type==='debtors') {
+    title.textContent = '👥 Debtors Report';
+    const total = STATE.debtors.reduce((a,b)=>a+b.amount,0);
+    body.innerHTML = `
+      <div style="margin-bottom:16px"><div class="mini-stat" style="display:inline-block;min-width:200px"><div class="mini-stat-val" style="color:var(--red)">${fmt(total)}</div><div class="mini-stat-label">Total Debt</div></div></div>
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Phone</th><th>Amount</th><th>Due Date</th><th>Details</th></tr></thead>
+        <tbody>${STATE.debtors.map(d=>`<tr><td><b>${d.name}</b></td><td>${d.phone}</td><td style="color:var(--red);font-weight:600">${fmt(d.amount)}</td><td>${d.due}</td><td style="color:var(--text3)">${d.note}</td></tr>`).join('')}</tbody>
+      </table>`;
+  }
+  detail.scrollIntoView({behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════════
+// DATE
+// ══════════════════════════════════════════════
+function setDate() {
+  const d = new Date();
+  const opts = {weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  document.getElementById('currentDate').textContent = d.toLocaleDateString('sw-TZ',opts);
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  setDate();
+  renderDashboard();
+  renderSalesTable();
+  renderExpTable();
+  renderStockTable();
+  renderDebtors();
+  setTimeout(initChart, 100);
+  createSparkline('spark-sales',[850,1200,950,1400,1100,1800,2540],'var(--accent)');
+  createSparkline('spark-exp',[400,650,420,700,550,900,1120],'var(--red)');
+  createSparkline('spark-profit',[450,550,530,700,550,900,1420],'var(--green)');
+  createSparkline('spark-stock',[900,950,1000,950,980,960,980],'var(--purple)');
+
+  // Responsive report grid
+  const grid = document.querySelector('.report-grid');
+  if(grid && window.innerWidth < 768) grid.style.gridTemplateColumns = 'repeat(2,1fr)';
+  if(grid && window.innerWidth < 480) grid.style.gridTemplateColumns = '1fr';
+});
+</script>
+</body>
+</html>
