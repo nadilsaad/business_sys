@@ -61,6 +61,6 @@ The frontend is configured to proxy `/api` requests to `http://localhost:5000`.
 
 ## Notes
 
-- The React app uses the same UI styling from your original HTML file.
+- The React app uses the same UI styling from  original HTML file (Biashara_pro) .
 - The backend uses MongoDB to persist sales, expenses, stock, and debtor records.
 - Run `npm run seed` from `backend` to load example data.
